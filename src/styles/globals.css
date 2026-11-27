@@ -150,6 +150,10 @@
 
   /* Matches ryck.dev. */
   --radius: 0.625rem;
+
+  /* The sticky site header's height: py-4 around a 2rem row, plus its border.
+     The table of contents sticks below it, and anchor jumps land clear of it. */
+  --header-height: calc(4rem + 1px);
 }
 
 .dark {
@@ -191,6 +195,8 @@
        rather than a cut. Guarded below, since a long smooth scroll is exactly
        what vestibular sensitivity reacts to. */
     scroll-behavior: smooth;
+    /* As in ryck.rocks: section links land below the sticky header. */
+    scroll-padding-top: calc(var(--header-height) + 1rem);
     @apply font-sans;
   }
 

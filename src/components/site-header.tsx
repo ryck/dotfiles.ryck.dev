@@ -37,6 +37,9 @@ export function SiteHeader() {
             href={site.github}
             target="_blank"
             rel="noreferrer"
+            // Named for phones, where the visible label is hidden and the icon
+            // is aria-hidden, which left an unnamed link (axe: link-name).
+            aria-label="GitHub"
             // The icon sits outside the underline, so the decoration tracks the
             // label rather than striking through the mark.
             className="flex items-center gap-1.5 transition-colors hover:text-foreground"

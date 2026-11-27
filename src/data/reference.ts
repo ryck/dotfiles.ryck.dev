@@ -3,10 +3,11 @@
  * of the dotfiles README (https://github.com/ryck/dotfiles#readme). The README
  * is the source of truth: when it changes, update this file to match.
  *
- * Backticks mark inline code, rendered by <InlineCode>.
+ * Strings take `code` and [links](url), rendered by <InlineText>. An entry's
+ * `href` links its term.
  */
 
-export type Entry = { term: string; description: string }
+export type Entry = { term: string; description: string; href?: string }
 export type Group = { title?: string; entries: Entry[] }
 export type Section = {
   id: string
@@ -14,6 +15,26 @@ export type Section = {
   intro?: string
   groups: Group[]
 }
+
+/** A file or folder in the dotfiles repo. */
+const repo = (path: string) =>
+  `https://github.com/ryck/dotfiles/blob/master/${path}`
+
+/** An Oh My Zsh plugin, as a code-styled link. */
+const omz = (name: string) =>
+  `[\`${name}\`](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/${name})`
+
+/** Projects referenced more than once. */
+const url = {
+  atuin: "https://atuin.sh",
+  fzf: "https://github.com/junegunn/fzf",
+  fzfTab: "https://github.com/Aloxaf/fzf-tab",
+  eza: "https://github.com/eza-community/eza",
+  lazygit: "https://github.com/jesseduffield/lazygit",
+  btop: "https://github.com/aristocratos/btop",
+  zoxide: "https://github.com/ajeetdsouza/zoxide",
+  bat: "https://github.com/sharkdp/bat",
+} as const
 
 export const reference: Section[] = [
   {
@@ -24,45 +45,39 @@ export const reference: Section[] = [
         entries: [
           {
             term: "Ctrl-R",
-            description:
-              "Search history with Atuin. Press `Ctrl-R` again to switch between all history, this machine, this session, and this folder.",
+            description: `Search history with [Atuin](${url.atuin}). Press \`Ctrl-R\` again to switch between all history, this machine, this session, and this folder.`,
           },
           {
             term: "↑ / ↓",
-            description:
-              "Search history for commands starting with what you’ve typed.",
+            description: `Search history for commands starting with what you’ve typed (${omz("history-substring-search")}).`,
           },
           {
             term: "Tab",
-            description: "Completion menu you can fuzzy-search (fzf-tab).",
+            description: `Completion menu you can fuzzy-search ([fzf-tab](${url.fzfTab})).`,
           },
           {
             term: "Ctrl-T",
-            description: "Pick a file with fzf and insert its path.",
+            description: `Pick a file with [fzf](${url.fzf}) and insert its path.`,
           },
           {
             term: "Esc then C",
-            description:
-              "Pick a folder with fzf and `cd` into it (`Option-C` if your terminal sends Option as Alt).",
+            description: `Pick a folder with [fzf](${url.fzf}) and \`cd\` into it (\`Option-C\` if your terminal sends Option as Alt).`,
           },
           {
             term: "Esc Esc",
-            description: "Re-run the current or previous command with `sudo`.",
+            description: `Re-run the current or previous command with \`sudo\` (${omz("sudo")}).`,
           },
           {
             term: "Ctrl-O",
-            description:
-              "Copy what you’ve typed to the clipboard without running it.",
+            description: `Copy what you’ve typed to the clipboard without running it (${omz("copybuffer")}).`,
           },
           {
             term: "Enter",
-            description:
-              "On an empty prompt: run `gst -u .` (`git status`) in a repo, `ls -lh` elsewhere (magic-enter).",
+            description: `On an empty prompt: run \`gst -u .\` (\`git status\`) in a repo, \`ls -lh\` elsewhere (${omz("magic-enter")}).`,
           },
           {
             term: "Option-← / →",
-            description:
-              "Back / forward through folders you’ve visited (dirhistory).",
+            description: `Back / forward through folders you’ve visited (${omz("dirhistory")}).`,
           },
           {
             term: "Option-↑ / ↓",
@@ -71,7 +86,7 @@ export const reference: Section[] = [
           { term: "Ctrl-← / →", description: "Jump one word back / forward." },
           {
             term: "...",
-            description: "Typing dots expands them: `...` → `../..`.",
+            description: `Typing dots expands them: \`...\` → \`../..\` ([\`smartdots\`](${repo("lib/smartdots.zsh")})).`,
           },
         ],
       },
@@ -80,8 +95,7 @@ export const reference: Section[] = [
   {
     id: "aliases",
     title: "Aliases",
-    intro:
-      "Defined in `lib/aliases.zsh`, on top of the Oh My Zsh aliases. Depending on installed tools, `ls` uses `eza`, `cat` uses `bat`, `cd` uses `zoxide`, and `top` uses `btop`. `rm`, `cp` and `mv` ask before deleting or overwriting.",
+    intro: `Defined in [\`lib/aliases.zsh\`](${repo("lib/aliases.zsh")}), on top of the Oh My Zsh aliases. Depending on installed tools, \`ls\` uses [\`eza\`](${url.eza}), \`cat\` uses [\`bat\`](${url.bat}), \`cd\` uses [\`zoxide\`](${url.zoxide}), and \`top\` uses [\`btop\`](${url.btop}). \`rm\`, \`cp\` and \`mv\` ask before deleting or overwriting (${omz("common-aliases")}).`,
     groups: [
       {
         title: "Navigation",
@@ -138,11 +152,16 @@ export const reference: Section[] = [
           },
           {
             term: "cdf",
-            description:
-              "`cd` into the folder open in the front Finder window.",
+            description: `\`cd\` into the folder open in the front Finder window (${omz("macos")}).`,
           },
-          { term: "copypath", description: "Copy the current folder’s path." },
-          { term: "copyfile <file>", description: "Copy a file’s contents." },
+          {
+            term: "copypath",
+            description: `Copy the current folder’s path (${omz("copypath")}).`,
+          },
+          {
+            term: "copyfile <file>",
+            description: `Copy a file’s contents (${omz("copyfile")}).`,
+          },
         ],
       },
       {
@@ -150,12 +169,11 @@ export const reference: Section[] = [
         entries: [
           {
             term: "update",
-            description:
-              "Update dotfiles, Zsh plugins, brew, mise runtimes and apt packages (`scripts/update.sh`).",
+            description: `Update dotfiles, Zsh plugins, brew, mise runtimes and apt packages ([\`scripts/update.sh\`](${repo("scripts/update.sh")})).`,
           },
           {
             term: "bootstrap",
-            description: "Run the machine bootstrap (`scripts/bootstrap.sh`).",
+            description: `Run the machine bootstrap ([\`scripts/bootstrap.sh\`](${repo("scripts/bootstrap.sh")})).`,
           },
           { term: "dotfiles", description: "Jump into the dotfiles folder." },
           { term: "myip", description: "My local IP address." },
@@ -180,30 +198,40 @@ export const reference: Section[] = [
             term: "mkd <dir>",
             description: "Create a folder and `cd` into it.",
           },
-          { term: "extract <file>", description: "Unpack any archive." },
+          {
+            term: "extract <file>",
+            description: `Unpack any archive (${omz("extract")}).`,
+          },
         ],
       },
       {
         title: "Tools (only when installed)",
         entries: [
-          { term: "help", description: "`tldr`" },
-          { term: "lg", description: "`lazygit`" },
-          { term: "md <file>", description: "Render Markdown with `glow`." },
-          { term: "top", description: "`btop`" },
+          {
+            term: "help",
+            description:
+              "[`tldr`](https://github.com/tealdeer-rs/tealdeer) (tealdeer)",
+          },
+          { term: "lg", description: `[\`lazygit\`](${url.lazygit})` },
+          {
+            term: "md <file>",
+            description:
+              "Render Markdown with [`glow`](https://github.com/charmbracelet/glow).",
+          },
+          { term: "top", description: `[\`btop\`](${url.btop})` },
           {
             term: "l / la / lt",
-            description:
-              "Long list / including hidden files / tree view, with `eza`.",
+            description: `Long list / including hidden files / tree view, with [\`eza\`](${url.eza}).`,
           },
           {
             term: "cc / ccx",
             description:
-              "`claude` / Claude Code in `~/Projects/Playground` with auto permissions.",
+              "[`claude`](https://github.com/anthropics/claude-code) / Claude Code in `~/Projects/Playground` with auto permissions.",
           },
           {
             term: "cx / cxx",
             description:
-              "`codex` / Codex in `~/Projects/Playground` with `--full-auto`.",
+              "[`codex`](https://github.com/openai/codex) / Codex in `~/Projects/Playground` with `--full-auto`.",
           },
         ],
       },
@@ -212,8 +240,7 @@ export const reference: Section[] = [
   {
     id: "git",
     title: "Git aliases",
-    intro:
-      "Set in `home/.gitconfig`. Your name, email and machine-specific settings go in `~/.gitlocal`. Diffs use delta, pulls rebase, and new branches push to a same-named remote branch.",
+    intro: `Set in [\`home/.gitconfig\`](${repo("home/.gitconfig")}). Your name, email and machine-specific settings go in \`~/.gitlocal\`. Diffs use [delta](https://github.com/dandavison/delta), pulls rebase, and new branches push to a same-named remote branch.`,
     groups: [
       {
         entries: [
@@ -272,7 +299,10 @@ export const reference: Section[] = [
             description: "Lines of code you’ve written today.",
           },
           { term: "git sync", description: "Pull, then push." },
-          { term: "git lazy", description: "Open `lazygit`." },
+          {
+            term: "git lazy",
+            description: `Open [\`lazygit\`](${url.lazygit}).`,
+          },
           { term: "git git", description: "Don’t complain about `git git`." },
         ],
       },
@@ -281,39 +311,54 @@ export const reference: Section[] = [
   {
     id: "bin",
     title: "Bin",
-    intro: "Small scripts in `bin/`, on your `PATH`.",
+    intro: `Small scripts in [\`bin/\`](https://github.com/ryck/dotfiles/tree/master/bin), on your \`PATH\`.`,
     groups: [
       {
         entries: [
           {
             term: "brew-usage",
+            href: repo("bin/brew-usage"),
             description:
               "List Homebrew formulae and apps by when you last used them, to spot ones to remove.",
           },
           {
             term: "emptytrash",
+            href: repo("bin/emptytrash"),
             description: "Empty the Trash on all mounted volumes.",
           },
           {
             term: "git-cleanup [--force]",
+            href: repo("bin/git-cleanup"),
             description: "Remove old Git branches.",
           },
           {
             term: "git-fork <author>",
+            href: repo("bin/git-fork"),
             description: "Add an `upstream` remote.",
           },
           {
             term: "git-upstream [branch]",
+            href: repo("bin/git-upstream"),
             description: "Sync a branch with upstream (defaults to `master`).",
           },
-          { term: "gz <file>", description: "Get a file’s gzipped size." },
+          {
+            term: "gz <file>",
+            href: repo("bin/gz"),
+            description: "Get a file’s gzipped size.",
+          },
           {
             term: "n <cmd>",
+            href: repo("bin/n"),
             description: "Run a binary from the project’s `node_modules/.bin`.",
           },
-          { term: "nyan", description: "Print nyan cat." },
+          {
+            term: "nyan",
+            href: repo("bin/nyan"),
+            description: "Print nyan cat.",
+          },
           {
             term: "password",
+            href: repo("bin/password"),
             description: "Generate a random password and copy it.",
           },
         ],
@@ -323,29 +368,58 @@ export const reference: Section[] = [
   {
     id: "plugins",
     title: "Zsh plugins",
-    intro: "Loaded with zgenom from `home/.zshrc`.",
+    intro: `Loaded with [zgenom](https://github.com/jandamm/zgenom) from [\`home/.zshrc\`](${repo("home/.zshrc")}).`,
     groups: [
       {
         title: "Oh My Zsh",
         entries: [
-          { term: "Git & GitHub", description: "`git`, `git-commit`, `gh`" },
+          {
+            term: "Git & GitHub",
+            description: [omz("git"), omz("git-commit"), omz("gh")].join(", "),
+          },
           {
             term: "History & navigation",
-            description:
-              "`history-substring-search`, `fzf`, `zoxide`, `dirhistory`",
+            description: [
+              omz("history-substring-search"),
+              omz("fzf"),
+              omz("zoxide"),
+              omz("dirhistory"),
+            ].join(", "),
           },
           {
             term: "Runtimes & packages",
-            description: "`mise`, `npm`, `uv`, `brew`, `direnv`",
+            description: [
+              omz("mise"),
+              omz("npm"),
+              omz("uv"),
+              omz("brew"),
+              omz("direnv"),
+            ].join(", "),
           },
           {
             term: "Containers & terminal",
-            description: "`docker`, `docker-compose`, `tmux`",
+            description: [
+              omz("docker"),
+              omz("docker-compose"),
+              omz("tmux"),
+            ].join(", "),
           },
           {
             term: "Helpers",
-            description:
-              "`sudo`, `extract`, `copypath`, `copyfile`, `copybuffer`, `magic-enter`, `aliases`, `common-aliases`, `command-not-found`, `tldr`, `macos`, `vscode`",
+            description: [
+              omz("sudo"),
+              omz("extract"),
+              omz("copypath"),
+              omz("copyfile"),
+              omz("copybuffer"),
+              omz("magic-enter"),
+              omz("aliases"),
+              omz("common-aliases"),
+              omz("command-not-found"),
+              omz("tldr"),
+              omz("macos"),
+              omz("vscode"),
+            ].join(", "),
           },
         ],
       },
@@ -354,32 +428,44 @@ export const reference: Section[] = [
         entries: [
           {
             term: "Starship",
-            description: "The prompt, configured in `config/starship`.",
+            href: "https://starship.rs",
+            description: `The prompt, configured in [\`config/starship\`](${repo("config/starship/starship.toml")}).`,
           },
           {
             term: "fast-syntax-highlighting",
+            href: "https://github.com/zdharma-continuum/fast-syntax-highlighting",
             description: "Commands are coloured as you type; typos turn red.",
           },
           {
             term: "zsh-autosuggestions",
+            href: "https://github.com/zsh-users/zsh-autosuggestions",
             description: "Fish-like suggestions from history.",
           },
           {
             term: "fzf-tab",
-            description: "Fuzzy `Tab` completion, plus zsh-completions.",
+            href: url.fzfTab,
+            description:
+              "Fuzzy `Tab` completion, plus [zsh-completions](https://github.com/zsh-users/zsh-completions).",
           },
           {
             term: "zsh-you-should-use",
+            href: "https://github.com/MichaelAquilina/zsh-you-should-use",
             description: "Reminds you when an alias exists for what you typed.",
           },
-          { term: "zsh-autopair", description: "Closes quotes and brackets." },
+          {
+            term: "zsh-autopair",
+            href: "https://github.com/hlissner/zsh-autopair",
+            description: "Closes quotes and brackets.",
+          },
           {
             term: "omz-plugin-pnpm",
+            href: "https://github.com/ntnyq/omz-plugin-pnpm",
             description:
               "pnpm aliases (`p`, `pa`, `pr`, `pd`…) and `PNPM_HOME` on `PATH`.",
           },
           {
             term: "tinted-shell",
+            href: "https://github.com/tinted-theming/tinted-shell",
             description: "base16 terminal colour schemes.",
           },
         ],

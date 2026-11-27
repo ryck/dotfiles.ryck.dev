@@ -5,17 +5,23 @@ import { ArrowRightIcon, CheckIcon, CopyIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 import { Eyebrow } from "@/components/eyebrow"
-import { InlineCode } from "@/components/inline-code"
+import { InlineText } from "@/components/inline-text"
+import { MarkIcon } from "@/components/mark-icon"
 import { SiteShell } from "@/components/site-shell"
-import { bootstrapCommand, installCommand } from "@/lib/site"
+import { bootstrapCommand, installCommand, site } from "@/lib/site"
 
-export const Route = createFileRoute("/")({ component: Home })
+// Canonical per page, not in __root: links don't dedupe across routes, so a
+// root canonical would also land on /reference, pointing it at the homepage.
+export const Route = createFileRoute("/")({
+  head: () => ({ links: [{ rel: "canonical", href: site.url }] }),
+  component: Home,
+})
 
 /** From the README's "Highlights" section. */
 const HIGHLIGHTS = [
   {
     title: "Starts in ~0.2s",
-    body: "About 4× faster than where it began, with more features. Most of it came from dropping `gpg-agent`, `yarn` and the nvm/fnm/pyenv trio.",
+    body: "About 4× faster than where it began, with more features. Most of it came from dropping `gpg-agent`, `yarn` and the nvm/fnm/pyenv trio for [mise](https://mise.jdx.dev).",
   },
   {
     title: "`git pull` never gets blocked",
@@ -23,11 +29,11 @@ const HIGHLIGHTS = [
   },
   {
     title: "A prompt that keeps up",
-    body: "Starship shows git state, lines changed, failed commands and the Node, Go or Python version mise picked for the folder. Its init is cached.",
+    body: "[Starship](https://starship.rs) shows git state, lines changed, failed commands and the Node, Go or Python version [mise](https://mise.jdx.dev) picked for the folder. Its init is cached.",
   },
   {
     title: "Modern CLI tools",
-    body: "`eza`, `bat`, `zoxide`, `delta`, `lazygit`, `ripgrep`, `fd`, `btop`, Atuin history on `Ctrl-R` and fzf pickers, all from one Brewfile.",
+    body: "[`eza`](https://github.com/eza-community/eza), [`bat`](https://github.com/sharkdp/bat), [`zoxide`](https://github.com/ajeetdsouza/zoxide), [`delta`](https://github.com/dandavison/delta), [`lazygit`](https://github.com/jesseduffield/lazygit), [`ripgrep`](https://github.com/BurntSushi/ripgrep), [`fd`](https://github.com/sharkdp/fd), [`btop`](https://github.com/aristocratos/btop), [Atuin](https://atuin.sh) history on `Ctrl-R` and [fzf](https://github.com/junegunn/fzf) pickers, all from one [Brewfile](https://github.com/ryck/dotfiles/blob/master/Brewfile.md).",
   },
 ]
 
@@ -38,14 +44,17 @@ function Home() {
         <section className="mx-auto w-full max-w-5xl px-6 pt-16 pb-10">
           <Eyebrow>zsh · starship · mise</Eyebrow>
 
-          <h1 className="mt-4 max-w-2xl font-heading text-4xl font-medium tracking-tight text-balance sm:text-5xl">
-            A shell that starts fast and{" "}
-            <span className="text-primary">stays out of the way.</span>
-          </h1>
+          <div className="mt-4 flex items-center justify-between gap-6">
+            <h1 className="max-w-2xl font-heading text-4xl font-medium tracking-tight text-balance sm:text-5xl">
+              A shell that starts fast and{" "}
+              <span className="text-primary">stays out of the way.</span>
+            </h1>
+            {/* Decorative: the wordmark in the header already names the site */}
+            <MarkIcon className="size-16 shrink-0 text-foreground sm:size-28" />
+          </div>
 
           <p className="mt-4 max-w-xl text-lg text-pretty text-muted-foreground">
-            My macOS dotfiles: zsh with Oh My Zsh plugins, a Starship prompt,
-            mise for runtimes, and a Brewfile that sets up a new Mac in one go.
+            <InlineText text="My macOS dotfiles: zsh with [Oh My Zsh](https://ohmyz.sh) plugins, a [Starship](https://starship.rs) prompt, [mise](https://mise.jdx.dev) for runtimes, and a [Brewfile](https://github.com/ryck/dotfiles/blob/master/Brewfile.md) that sets up a new Mac in one go." />
           </p>
 
           <div className="mt-8 flex flex-col items-start gap-3">
@@ -54,9 +63,9 @@ function Home() {
               label="Copy install command"
             />
             <p className="text-sm text-muted-foreground">
-              On a new Mac, then run{" "}
-              <InlineCode text={`\`${bootstrapCommand}\``} /> to install
-              Homebrew, the Brewfile and the Node, Python and Go runtimes.
+              <InlineText
+                text={`On a new Mac, then run \`${bootstrapCommand}\` to install [Homebrew](https://brew.sh), the Brewfile and the Node, Python and Go runtimes.`}
+              />
             </p>
             <Button
               variant="outline"
@@ -89,10 +98,10 @@ function Home() {
           {HIGHLIGHTS.map((item) => (
             <div key={item.title} className="flex flex-col gap-1.5">
               <h2 className="font-heading font-medium text-primary">
-                <InlineCode text={item.title} />
+                <InlineText text={item.title} />
               </h2>
               <p className="text-sm text-pretty text-muted-foreground">
-                <InlineCode text={item.body} />
+                <InlineText text={item.body} />
               </p>
             </div>
           ))}
@@ -122,10 +131,12 @@ function CopyableCommand({
   }
 
   return (
-    // Scrolls sideways on a phone rather than overflowing the page: the
-    // command is one shell line and must not wrap mid-path.
+    // Wraps on a phone rather than scrolling: a sideways-scrolling box must be
+    // keyboard-focusable (axe: scrollable-region-focusable), and the copy
+    // button gives the exact line either way. Breaks at spaces first, inside a
+    // long path only when it has to.
     <div className="flex max-w-full items-center gap-2 rounded-lg border bg-muted/50 py-1 pr-1 pl-3">
-      <code className="overflow-x-auto font-mono text-sm whitespace-nowrap">
+      <code className="min-w-0 font-mono text-sm [overflow-wrap:anywhere]">
         {command}
       </code>
       <Button

@@ -26,7 +26,7 @@ Checks (also run in CI): `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pn
   ```
 
 - **Logo:** `public/logo.svg` and `public/favicon.svg` match `assets/logo.svg` in the dotfiles repo; `src/components/mark-icon.tsx` draws the same mark.
-- **Images:** `og.png`, the PNG icons and `favicon.ico` are rendered by `scripts/images.mjs` (needs Playwright's Chromium and ffmpeg):
+- **Images:** the OG cards (`og.png` for `/`, `og-reference.png` for `/reference`; text in `CARDS`), the PNG icons and `favicon.ico` are rendered by `scripts/images.mjs` (needs Playwright's Chromium and ffmpeg):
 
   ```sh
   pnpm build && pnpm images

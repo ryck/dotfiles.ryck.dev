@@ -53,14 +53,41 @@ const ICON_HTML = `<!doctype html><html><body style="margin:0;background:#0a0a0a
 const html = readFileSync(TEMPLATE, "utf8")
   .replace("FONT_INTER", findFont("inter-latin-wght-normal"))
   .replace("FONT_MONO", findFont("jetbrains-mono-latin-wght-normal"))
-writeFileSync(RESOLVED, html)
+
+/** One OG card per page. Values are HTML, so escape `&` as `&amp;`. */
+const CARDS = [
+  {
+    file: "og.png",
+    title: "A shell that starts in 0.2s.",
+    subtitle: "zsh, Starship and mise for macOS.",
+    command: "git clone ryck/dotfiles &amp;&amp; ./install",
+    url: "dotfiles.ryck.dev",
+  },
+  {
+    file: "og-reference.png",
+    title: "Shortcuts, aliases and plugins.",
+    subtitle: "Everything you can type, linked.",
+    command: "als git",
+    url: "dotfiles.ryck.dev/reference",
+  },
+]
 
 const browser = await chromium.launch()
 try {
   const og = await browser.newPage({ viewport: { width: 1200, height: 630 } })
-  await og.goto(`file://${RESOLVED}`, { waitUntil: "networkidle" })
-  await og.evaluate(() => document.fonts.ready)
-  await og.screenshot({ path: resolve(PUBLIC, "og.png") })
+  for (const card of CARDS) {
+    writeFileSync(
+      RESOLVED,
+      html
+        .replace("CARD_TITLE", card.title)
+        .replace("CARD_SUBTITLE", card.subtitle)
+        .replace("CARD_COMMAND", card.command)
+        .replace("CARD_URL", card.url)
+    )
+    await og.goto(`file://${RESOLVED}`, { waitUntil: "networkidle" })
+    await og.evaluate(() => document.fonts.ready)
+    await og.screenshot({ path: resolve(PUBLIC, card.file) })
+  }
 
   const icons = [
     ["icon-512.png", 512],

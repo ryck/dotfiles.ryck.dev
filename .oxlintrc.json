@@ -22,7 +22,10 @@
       // `shadcn add`, so any fix here is undone at the next update.
       "files": ["src/components/ui/**", "src/lib/utils.ts"],
       "rules": {
-        "react/jsx-no-constructed-context-values": "off"
+        "react/jsx-no-constructed-context-values": "off",
+        // item.tsx's ItemGroup is a <div role="list"> by design: it takes any
+        // children, including the TOC's <li> items.
+        "jsx-a11y/prefer-tag-over-role": "off"
       }
     }
   ],
