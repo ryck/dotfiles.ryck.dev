@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("FONT_INTER") format("woff2");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "JetBrainsMono";
+        src: url("FONT_MONO") format("woff2");
+        font-weight: 100 900;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        background: #0a0a0a;
+        font-family: Inter, system-ui, sans-serif;
+        color: #fafafa;
+        overflow: hidden;
+        position: relative;
+      }
+      /* The same single warm bloom as rtk-query-devtools' card. */
+      .glow {
+        position: absolute;
+        right: -140px;
+        bottom: -220px;
+        width: 760px;
+        height: 620px;
+        background: radial-gradient(
+          circle,
+          rgba(208, 135, 0, 0.14),
+          transparent 62%
+        );
+      }
+      .page {
+        position: relative;
+        padding: 54px 64px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .wordmark {
+        font-family: JetBrainsMono, monospace;
+        font-size: 23px;
+        color: #a1a1a1;
+      }
+      .wordmark b {
+        color: #d08700;
+        font-weight: inherit;
+      }
+      h1 {
+        margin-top: 30px;
+        font-size: 55px;
+        line-height: 1.1;
+        font-weight: 600;
+        letter-spacing: -0.021em;
+      }
+      h1 span {
+        display: block;
+      }
+      h1 .dim {
+        color: #d4d4d4;
+      }
+      .term {
+        margin-top: auto;
+        border: 1px solid #262626;
+        border-radius: 16px;
+        background: #171717;
+        padding: 20px 24px;
+        font-family: JetBrainsMono, monospace;
+        font-size: 21px;
+        line-height: 1.6;
+      }
+      .dir {
+        color: #95e6cb;
+        font-weight: 700;
+      }
+      .branch {
+        color: #f07178;
+        font-weight: 700;
+      }
+      .lang {
+        color: #e6b450;
+        font-weight: 700;
+      }
+      .muted {
+        color: #a1a1a1;
+      }
+      .prompt {
+        color: #aad94c;
+      }
+      .url {
+        margin-top: 24px;
+        font-family: JetBrainsMono, monospace;
+        font-size: 21px;
+        color: #d08700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="page">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+          <g
+            stroke="#e6e1cf"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="6" y="10" width="52" height="44" rx="10" />
+            <path d="M18 25 L26 32 L18 39" />
+          </g>
+          <rect x="31" y="36" width="14" height="5" rx="2.5" fill="#e6b450" />
+        </svg>
+        <span class="wordmark">ryck’s dot<b>files</b></span>
+      </div>
+
+      <h1>
+        <span>A shell that starts in 0.2s.</span>
+        <span class="dim">zsh, Starship and mise for macOS.</span>
+      </h1>
+
+      <div class="term">
+        <div>
+          <span class="dir">~/Projects/app</span>
+          <span class="muted">on</span>
+          <span class="branch">main</span>
+          <span class="muted">via</span>
+          <span class="lang">node v24</span>
+        </div>
+        <div>
+          <span class="prompt">❯</span> git clone ryck/dotfiles &amp;&amp;
+          ./install
+        </div>
+      </div>
+
+      <div class="url">dotfiles.ryck.dev</div>
+    </div>
+  </body>
+</html>
