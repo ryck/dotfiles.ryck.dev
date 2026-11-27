@@ -60,14 +60,14 @@ export function PageContentsBody({
       <div
         className={cn(
           // Jumps land below the phone bar too, while it's showing
-          toc.length > 0 && "max-2xl:[&_[id]]:scroll-mt-12",
+          toc.length > 0 && "max-2xl:**:[[id]]:scroll-mt-12",
           className
         )}
       >
         {children}
       </div>
       {toc.length > 0 && (
-        <aside className="absolute start-full top-0 ms-10 hidden h-full w-52 2xl:block print:hidden">
+        <aside className="absolute inset-s-full top-0 ms-10 hidden h-full w-52 2xl:block print:hidden">
           <TableOfContents
             items={toc}
             activeId={activeId}
