@@ -46,9 +46,9 @@ function findFont(prefix) {
 /** The mark on the dark tile, padded for maskable icons' safe zone. */
 const ICON_HTML = `<!doctype html><html><body style="margin:0;background:#0a0a0a">
 <svg width="100%" height="100%" viewBox="-14 -14 92 92" style="display:block;width:100vw;height:100vh">
-<g fill="none" stroke="#e6e1cf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#fafafa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
 <rect x="6" y="10" width="52" height="44" rx="10"/><path d="M18 25 L26 32 L18 39"/></g>
-<rect x="31" y="36" width="14" height="5" rx="2.5" fill="#e6b450"/></svg></body></html>`
+<rect x="31" y="36" width="14" height="5" rx="2.5" fill="#d08700"/></svg></body></html>`
 
 const html = readFileSync(TEMPLATE, "utf8")
   .replace("FONT_INTER", findFont("inter-latin-wght-normal"))
