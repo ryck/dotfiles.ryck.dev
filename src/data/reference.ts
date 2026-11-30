@@ -173,7 +173,7 @@ export const reference: Section[] = [
         entries: [
           {
             term: "update",
-            description: `Update dotfiles, Zsh plugins, brew, mise runtimes and apt packages ([\`scripts/update.sh\`](${repo("scripts/update.sh")})).`,
+            description: `Update dotfiles, Zsh plugins, brew, mise runtimes and apt packages without asking, then list which steps passed or failed ([\`scripts/update.sh\`](${repo("scripts/update.sh")})).`,
           },
           {
             term: "bootstrap",

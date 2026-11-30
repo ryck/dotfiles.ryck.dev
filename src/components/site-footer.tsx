@@ -1,12 +1,14 @@
 import { HeartIcon } from "lucide-react"
 
 import { textLink } from "@/lib/link"
+import { site } from "@/lib/site"
 
 /**
  * Outbound only. The header already carries the internal routes, and repeating
  * them here would just be a second nav.
  */
 const LINKS = [
+  { href: site.changelog, label: "Changelog" },
   { href: "https://ohmyz.sh", label: "Oh My Zsh" },
   { href: "https://starship.rs", label: "Starship" },
   { href: "https://mise.jdx.dev", label: "mise" },

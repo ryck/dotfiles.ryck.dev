@@ -7,6 +7,7 @@ export const site = {
   url: "https://dotfiles.ryck.dev",
   github: "https://github.com/ryck/dotfiles",
   readme: "https://github.com/ryck/dotfiles#readme",
+  changelog: "https://github.com/ryck/dotfiles/blob/master/CHANGELOG.md",
 } as const
 
 /** Clone into ~/.dotfiles and link everything, as the repo README does. */
