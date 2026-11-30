@@ -44,7 +44,7 @@ function Home() {
         <section className="mx-auto w-full max-w-5xl px-6 pt-16 pb-10">
           <Eyebrow>zsh · starship · mise</Eyebrow>
 
-          <div className="mt-4 flex items-center justify-between gap-6">
+          <div className="mt-4 flex items-start justify-between gap-6">
             <h1 className="max-w-2xl font-heading text-4xl font-medium tracking-tight text-balance sm:text-5xl">
               A shell that starts fast and{" "}
               <span className="text-primary">stays out of the way.</span>
