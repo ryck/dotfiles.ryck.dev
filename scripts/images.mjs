@@ -70,6 +70,13 @@ const CARDS = [
     command: "als git",
     url: "dotfiles.ryck.dev/reference",
   },
+  {
+    file: "og-changelog.png",
+    title: "What changed, and when.",
+    subtitle: "Day by day, linked to the commits.",
+    command: "update",
+    url: "dotfiles.ryck.dev/changelog",
+  },
 ]
 
 const browser = await chromium.launch()

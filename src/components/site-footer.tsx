@@ -1,14 +1,14 @@
+import { Link } from "@tanstack/react-router"
 import { HeartIcon } from "lucide-react"
 
 import { textLink } from "@/lib/link"
-import { site } from "@/lib/site"
 
 /**
  * Outbound only. The header already carries the internal routes, and repeating
- * them here would just be a second nav.
+ * them here would just be a second nav. The changelog is the exception: the
+ * header hides it on the narrowest phones.
  */
 const LINKS = [
-  { href: site.changelog, label: "Changelog" },
   { href: "https://ohmyz.sh", label: "Oh My Zsh" },
   { href: "https://starship.rs", label: "Starship" },
   { href: "https://mise.jdx.dev", label: "mise" },
@@ -55,6 +55,9 @@ export function SiteFooter() {
         </span>
 
         <div className="flex flex-wrap gap-4">
+          <Link to="/changelog" className={textLink}>
+            Changelog
+          </Link>
           {LINKS.map((link) => (
             <a
               key={link.href}
