@@ -72,6 +72,10 @@ export const reference: Section[] = [
             description: `Copy what you’ve typed to the clipboard without running it (${omz("copybuffer")}).`,
           },
           {
+            term: "Ctrl-Z",
+            description: `Return to the app you suspended with \`Ctrl-Z\`. With text typed, set it aside until after the next command (${omz("fancy-ctrl-z")}).`,
+          },
+          {
             term: "Enter",
             description: `On an empty prompt: run \`gst -u .\` (\`git status\`) in a repo, \`ls -lh\` elsewhere (${omz("magic-enter")}).`,
           },
@@ -375,7 +379,12 @@ export const reference: Section[] = [
         entries: [
           {
             term: "Git & GitHub",
-            description: [omz("git"), omz("git-commit"), omz("gh")].join(", "),
+            description: [
+              omz("git"),
+              omz("git-commit"),
+              omz("gh"),
+              omz("gitignore"),
+            ].join(", "),
           },
           {
             term: "History & navigation",
@@ -413,6 +422,7 @@ export const reference: Section[] = [
               omz("copyfile"),
               omz("copybuffer"),
               omz("magic-enter"),
+              omz("fancy-ctrl-z"),
               omz("aliases"),
               omz("common-aliases"),
               omz("command-not-found"),
