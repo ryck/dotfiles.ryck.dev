@@ -35,8 +35,7 @@ export function SiteHeader() {
           </Link>
           <Link
             to="/changelog"
-            // No room on the narrowest phones; the footer links it there too.
-            className={cn(textLink, "max-[359px]:hidden")}
+            className={textLink}
             activeProps={{ className: textLinkActive }}
           >
             Changelog
