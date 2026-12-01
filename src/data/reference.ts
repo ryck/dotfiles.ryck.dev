@@ -140,7 +140,7 @@ export const reference: Section[] = [
             description: "Open a file from the terminal.",
           },
           { term: "oo", description: "Open the current folder." },
-          { term: "term", description: "Open iTerm." },
+          { term: "term", description: "Open Ghostty." },
         ],
       },
       {
