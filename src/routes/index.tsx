@@ -1,4 +1,3 @@
-import * as React from "react"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import { ArrowRightIcon, CheckIcon, CopyIcon } from "lucide-react"
 
@@ -8,6 +7,7 @@ import { Eyebrow } from "@/components/eyebrow"
 import { InlineText } from "@/components/inline-text"
 import { MarkIcon } from "@/components/mark-icon"
 import { SiteShell } from "@/components/site-shell"
+import { useCopy } from "@/hooks/use-copy"
 import { bootstrapCommand, installCommand, site } from "@/lib/site"
 
 // Canonical per page, not in __root: links don't dedupe across routes, so a
@@ -118,17 +118,7 @@ function CopyableCommand({
   command: string
   label: string
 }) {
-  const [copied, setCopied] = React.useState(false)
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(command)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1600)
-    } catch {
-      // Clipboard blocked; the command is selectable either way.
-    }
-  }
+  const { copied, copy } = useCopy(command)
 
   return (
     // Wraps on a phone rather than scrolling: a sideways-scrolling box must be

@@ -25,7 +25,14 @@ export function SiteHeader() {
           the `nativeButton={false}` dance Base UI needs to render a Button as
           an anchor.
         */}
-        <nav className="flex items-center gap-3 font-mono text-xs text-muted-foreground sm:gap-6 sm:text-sm">
+        <nav className="flex items-center gap-3 font-mono text-xs text-muted-foreground max-[359px]:gap-1.5 sm:gap-6 sm:text-sm">
+          <Link
+            to="/features"
+            className={textLink}
+            activeProps={{ className: textLinkActive }}
+          >
+            Features
+          </Link>
           <Link
             to="/reference"
             className={textLink}

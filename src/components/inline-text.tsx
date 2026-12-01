@@ -1,16 +1,41 @@
+import { CopyCode } from "@/components/copy-code"
+import { codeClass } from "@/lib/code"
 import { textLink } from "@/lib/link"
 import { parseInline } from "@/lib/inline"
 import { cn } from "@/lib/utils"
 
-const codeClass =
-  // nowrap: a command split across lines (`gpg-` / `agent`) reads as two words.
-  "rounded bg-muted px-1 py-0.5 font-mono text-[0.9em] whitespace-nowrap text-foreground"
+/** Colours the ✓ and ✗ in plain text, as the `update` script does. */
+const colourMarks = (text: string) =>
+  text.split(/([✓✗])/).map((piece, i) =>
+    piece === "✓" || piece === "✗" ? (
+      <span
+        key={i}
+        className={piece === "✓" ? "text-success" : "text-destructive"}
+      >
+        {piece}
+      </span>
+    ) : (
+      piece
+    )
+  )
 
-/** Renders `code` and [links](url) in a plain string; the rest is text. */
-export function InlineText({ text }: { text: string }) {
+/**
+ * Renders `code` and [links](url) in a plain string; the rest is text. Code
+ * that is one of `commands` copies itself when clicked.
+ */
+export function InlineText({
+  text,
+  commands,
+}: {
+  text: string
+  commands?: ReadonlySet<string>
+}) {
   return (
     <>
       {parseInline(text).map((part, i) => {
+        if (part.code && !part.href && commands?.has(part.text)) {
+          return <CopyCode key={i} command={part.text} />
+        }
         const content = part.code ? (
           <code
             className={cn(
@@ -24,7 +49,7 @@ export function InlineText({ text }: { text: string }) {
             {part.text}
           </code>
         ) : (
-          part.text
+          colourMarks(part.text)
         )
         return part.href ? (
           <a

@@ -1,6 +1,6 @@
 # dotfiles.ryck.dev
 
-The website for [ryck/dotfiles](https://github.com/ryck/dotfiles): a landing page with the install commands and demo, a reference of shortcuts, aliases and plugins, and the changelog.
+The website for [ryck/dotfiles](https://github.com/ryck/dotfiles): a landing page with the install commands and demo, a tour of the features, a reference of shortcuts, aliases and plugins, and the changelog.
 
 Built like the other ryck.dev project sites ([shadcn-family-tree](https://shadcn-family-tree.ryck.dev), [rtk-query-devtools](https://rtk-query-devtools.ryck.dev)): TanStack Start prerendered to static HTML, Tailwind v4 and shadcn/ui (`base-nova`), deployed on Vercel.
 
@@ -17,6 +17,15 @@ Checks (also run in CI): `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pn
 
 ## Content
 
+- **Features page:** [`src/data/features.ts`](./src/data/features.ts) explains each feature to someone new to the terminal. The README of the dotfiles is the source of truth here too. Each feature has a recording and a poster in `public/features`, made by the tape named after its id in [`tapes`](./tapes). To record them again (needs [vhs](https://github.com/charmbracelet/vhs), `cwebp` and the dotfiles repo next to this one with its Brewfile installed):
+
+  ```sh
+  pnpm record              # all of them, about 10 minutes
+  pnpm record bat delta    # just these
+  ```
+
+  They run in a throwaway home folder with made-up projects, so nothing of yours shows up. `startup` shows a time that the page's text repeats.
+
 - **Reference page:** [`src/data/reference.ts`](./src/data/reference.ts) is transcribed from the dotfiles README. The README is the source of truth; update this file when it changes.
 - **Changelog page:** [`src/data/changelog.md`](./src/data/changelog.md) is a copy of `CHANGELOG.md` from the dotfiles repo, so don't edit it here. After that file changes, sync and commit it:
 
@@ -32,7 +41,7 @@ Checks (also run in CI): `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pn
   ```
 
 - **Logo:** `public/logo.svg` and `public/favicon.svg` match `assets/logo.svg` in the dotfiles repo; `src/components/mark-icon.tsx` draws the same mark.
-- **Images:** the OG cards (`og.png` for `/`, `og-reference.png` for `/reference`, `og-changelog.png` for `/changelog`; text in `CARDS`), the PNG icons and `favicon.ico` are rendered by `scripts/images.mjs` (needs Playwright's Chromium and ffmpeg):
+- **Images:** the OG cards (`og.png` for `/`, `og-features.png` for `/features`, `og-reference.png` for `/reference`, `og-changelog.png` for `/changelog`; text in `CARDS`), the PNG icons and `favicon.ico` are rendered by `scripts/images.mjs` (needs Playwright's Chromium and ffmpeg):
 
   ```sh
   pnpm build && pnpm images

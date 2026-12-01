@@ -64,6 +64,13 @@ const CARDS = [
     url: "dotfiles.ryck.dev",
   },
   {
+    file: "og-features.png",
+    title: "What you get, one thing at a time.",
+    subtitle: "Plain words and a short recording each.",
+    command: "z dotfiles",
+    url: "dotfiles.ryck.dev/features",
+  },
+  {
     file: "og-reference.png",
     title: "Shortcuts, aliases and plugins.",
     subtitle: "Everything you can type, linked.",
