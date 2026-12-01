@@ -8,10 +8,12 @@ Built like the other ryck.dev project sites ([shadcn-family-tree](https://shadcn
 
 ```sh
 pnpm install
-pnpm dev        # http://localhost:3000
+pnpm dev        # https://dotfiles.localhost
 pnpm build      # static site in dist/client
 pnpm preview
 ```
+
+The dev URL comes from [portless](https://portless.sh). The first run asks for your password, to use port 443 and trust a local certificate. `PORTLESS=0 pnpm dev` skips it and uses Vite's own port.
 
 Checks (also run in CI): `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`.
 

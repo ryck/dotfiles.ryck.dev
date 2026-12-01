@@ -258,6 +258,9 @@ importers:
       playwright:
         specifier: latest
         version: 1.65.1
+      portless:
+        specifier: ^0.18.1
+        version: 0.18.1
       typescript:
         specifier: ^7
         version: 7.0.2
@@ -2057,6 +2060,12 @@ packages:
   playwright@1.65.1:
     resolution: {integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==}
     engines: {node: '>=20'}
+    hasBin: true
+
+  portless@0.18.1:
+    resolution: {integrity: sha512-3gfeicAvS5kwFUbZrsZpt1oU1MUBvfiy2S0MT/n8mwWEp/ZjQsWI0mC353GEi/q8JUVgdx7lBGDzCcMI9O1MXg==}
+    engines: {node: '>=24'}
+    os: [darwin, linux, win32]
     hasBin: true
 
   postcss-selector-parser@7.2.1:
@@ -4038,6 +4047,8 @@ snapshots:
   playwright@1.65.1:
     dependencies:
       playwright-core: 1.65.1
+
+  portless@0.18.1: {}
 
   postcss-selector-parser@7.2.1:
     dependencies:
