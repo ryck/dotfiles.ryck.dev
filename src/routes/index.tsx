@@ -64,7 +64,7 @@ function Home() {
             />
             <p className="text-sm text-muted-foreground">
               <InlineText
-                text={`On a new Mac, then run \`${bootstrapCommand}\` to install [Homebrew](https://brew.sh), the Brewfile and the Node, Python and Go runtimes.`}
+                text={`On a new Mac, then run \`${bootstrapCommand}\` to install [Homebrew](https://brew.sh), the Brewfile, pnpm and the Node, Python and Go runtimes.`}
               />
             </p>
             <Button
