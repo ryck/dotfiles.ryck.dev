@@ -102,6 +102,17 @@
       .prompt {
         color: #aad94c;
       }
+      .cursor {
+        display: inline-block;
+        width: 0.6em;
+        height: 1.15em;
+        margin-left: 2px;
+        vertical-align: text-bottom;
+        background: #d08700;
+      }
+      .cursor[hidden] {
+        display: none;
+      }
       .url {
         margin-top: 24px;
         font-family: JetBrainsMono, monospace;
@@ -143,7 +154,12 @@
           <span class="muted">via</span>
           <span class="lang">node v24</span>
         </div>
-        <div><span class="prompt">❯</span> CARD_COMMAND</div>
+        <div>
+          <span class="prompt">❯</span> <span id="cmd">CARD_COMMAND</span
+          ><span id="cursor" class="cursor" hidden></span>
+        </div>
+        <!-- Filled frame by frame for a GIF card -->
+        <div id="out" class="muted"></div>
       </div>
 
       <div class="url">CARD_URL</div>

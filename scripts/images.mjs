@@ -1,6 +1,6 @@
 /**
  * Renders the site's raster images into `public/`:
- *   og.png (1200×630 from og-image.html), icon-192.png, icon-512.png,
+ *   og.gif and the other OG cards (1200×630 from og-image.html), icon-192.png, icon-512.png,
  *   apple-touch-icon.png and favicon.ico (from the terminal-tile mark).
  *
  * Run after changing the template or the mark:
@@ -14,12 +14,15 @@
 import { execFileSync } from "node:child_process"
 import {
   existsSync,
+  mkdtempSync,
   readdirSync,
   readFileSync,
+  rmSync,
   unlinkSync,
   writeFileSync,
 } from "node:fs"
-import { dirname, resolve } from "node:path"
+import { tmpdir } from "node:os"
+import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { chromium } from "playwright"
 
@@ -54,13 +57,22 @@ const html = readFileSync(TEMPLATE, "utf8")
   .replace("FONT_INTER", findFont("inter-latin-wght-normal"))
   .replace("FONT_MONO", findFont("jetbrains-mono-latin-wght-normal"))
 
-/** One OG card per page. Values are HTML, so escape `&` as `&amp;`. */
+/**
+ * One OG card per page. Values are HTML, so escape `&` as `&amp;`. A card with
+ * `output` is a GIF: its command is typed out, then the output lines appear.
+ */
 const CARDS = [
   {
-    file: "og.png",
+    file: "og.gif",
     title: "A shell that starts in 0.2s.",
     subtitle: "zsh, Starship and mise for macOS.",
     command: "git clone ryck/dotfiles &amp;&amp; ./install",
+    // Shortened from what ./install prints
+    output: [
+      "Cloning into '~/.dotfiles'...",
+      "Creating symlink ~/.zshrc -&gt; ~/.dotfiles/home/.zshrc",
+      "Installing zgenom [./scripts/zgenom.sh]",
+    ],
     url: "dotfiles.ryck.dev",
   },
   {
@@ -86,6 +98,82 @@ const CARDS = [
   },
 ]
 
+/**
+ * Records the card on `page` as a looping GIF at `path`. The first frame is the
+ * finished card, as X and some other sites show only the first frame.
+ */
+async function recordGif(page, card, path) {
+  // Frames are the command's characters typed so far and the output lines
+  // shown, each held for some seconds
+  const command = await page.evaluate(() => {
+    const cmd = document.getElementById("cmd")
+    const text = cmd.textContent
+    cmd.textContent = ""
+    return text
+  })
+  const done = [command.length, card.output.length]
+  const frames = [
+    [...done, 2.5],
+    [0, 0, 0.6],
+  ]
+  for (let typed = 1; typed <= command.length; typed++) {
+    frames.push([typed, 0, typed === command.length ? 0.5 : 0.06])
+  }
+  for (let shown = 1; shown <= card.output.length; shown++) {
+    frames.push([
+      command.length,
+      shown,
+      shown === card.output.length ? 0.6 : 0.3,
+    ])
+  }
+
+  const dir = mkdtempSync(join(tmpdir(), "og-gif-"))
+  try {
+    const list = []
+    for (const [index, [typed, shown, seconds]] of frames.entries()) {
+      await page.evaluate(
+        (state) => {
+          document.getElementById("cmd").textContent = state.command.slice(
+            0,
+            state.typed
+          )
+          // The cursor waits after the command until the output starts
+          document.getElementById("cursor").hidden = state.shown > 0
+          document.getElementById("out").innerHTML = state.output
+            .slice(0, state.shown)
+            .map((line) => `<div>${line}</div>`)
+            .join("")
+        },
+        { command, output: card.output, typed, shown }
+      )
+      const file = join(dir, `${index}.png`)
+      await page.screenshot({ path: file })
+      list.push(`file '${file}'`, `duration ${seconds}`)
+    }
+    // The concat demuxer ignores the last duration unless the file repeats
+    list.push(list.at(-2))
+    writeFileSync(join(dir, "frames.txt"), list.join("\n"))
+    execFileSync("ffmpeg", [
+      "-v",
+      "error",
+      "-y",
+      "-f",
+      "concat",
+      "-safe",
+      "0",
+      "-i",
+      join(dir, "frames.txt"),
+      "-vf",
+      "split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=5",
+      "-loop",
+      "0",
+      path,
+    ])
+  } finally {
+    rmSync(dir, { recursive: true })
+  }
+}
+
 const browser = await chromium.launch()
 try {
   const og = await browser.newPage({ viewport: { width: 1200, height: 630 } })
@@ -100,7 +188,11 @@ try {
     )
     await og.goto(`file://${RESOLVED}`, { waitUntil: "networkidle" })
     await og.evaluate(() => document.fonts.ready)
-    await og.screenshot({ path: resolve(PUBLIC, card.file) })
+    if (card.output) {
+      await recordGif(og, card, resolve(PUBLIC, card.file))
+    } else {
+      await og.screenshot({ path: resolve(PUBLIC, card.file) })
+    }
   }
 
   const icons = [
@@ -129,7 +221,7 @@ try {
   ])
   unlinkSync(png48)
 
-  console.log(`Wrote og.png, icons and favicon.ico to ${PUBLIC}`)
+  console.log(`Wrote the OG cards, icons and favicon.ico to ${PUBLIC}`)
 } finally {
   await browser.close()
   unlinkSync(RESOLVED)
