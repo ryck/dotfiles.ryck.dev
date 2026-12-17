@@ -33,6 +33,11 @@ export const Route = createRootRoute({
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: TITLE },
       { name: "twitter:image", content: `${site.url}/og.gif` },
+      // The same, as a video: Telegram shows only a GIF's first frame
+      { property: "og:video", content: `${site.url}/og.mp4` },
+      { property: "og:video:type", content: "video/mp4" },
+      { property: "og:video:width", content: "1200" },
+      { property: "og:video:height", content: "630" },
       { name: "theme-color", content: "#0a0a0a" },
     ],
     links: [

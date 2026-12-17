@@ -1,6 +1,6 @@
 /**
  * Renders the site's raster images into `public/`:
- *   og.gif and the other OG cards (1200×630 from og-image.html), icon-192.png, icon-512.png,
+ *   og.gif (and og.mp4, for Telegram) and the other OG cards (1200×630 from og-image.html), icon-192.png, icon-512.png,
  *   apple-touch-icon.png and favicon.ico (from the terminal-tile mark).
  *
  * Run after changing the template or the mark:
@@ -99,8 +99,10 @@ const CARDS = [
 ]
 
 /**
- * Records the card on `page` as a looping GIF at `path`. The first frame is the
- * finished card, as X and some other sites show only the first frame.
+ * Records the card on `page` as a looping GIF at `path`, and the same frames as
+ * an MP4 next to it, for apps that only animate `og:video`, like Telegram. The
+ * first frame is the finished card, as X and some other sites show only the
+ * first frame.
  */
 async function recordGif(page, card, path) {
   // Frames are the command's characters typed so far and the output lines
@@ -168,6 +170,29 @@ async function recordGif(page, card, path) {
       "-loop",
       "0",
       path,
+    ])
+    execFileSync("ffmpeg", [
+      "-v",
+      "error",
+      "-y",
+      "-f",
+      "concat",
+      "-safe",
+      "0",
+      "-i",
+      join(dir, "frames.txt"),
+      "-fps_mode",
+      "cfr",
+      "-r",
+      "30",
+      "-c:v",
+      "libx264",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      "-an",
+      path.replace(/\.gif$/, ".mp4"),
     ])
   } finally {
     rmSync(dir, { recursive: true })
