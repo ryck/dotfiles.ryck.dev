@@ -7,7 +7,7 @@ Website for https://github.com/ryck/dotfiles, served at https://dotfiles.ryck.de
 - Navigating elements are links: use `buttonVariants` on `<Link>`/`<a>`, or `Button` with `nativeButton={false}` and `render`.
 - Content lives in TS modules (`src/data`, `src/lib/site.ts`), not fetched at runtime. `src/data/reference.ts` mirrors the dotfiles README. `src/data/changelog.md` is a copy of the dotfiles `CHANGELOG.md`: run `pnpm sync:changelog` when that changes.
 - Before committing: `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build`.
-- Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`).
+- Use [Conventional Commits](https://www.conventionalcommits.org) for every commit message (`feat:`, `fix:`, `docs:`, `chore:`).
 
 ## Shell environment
 
