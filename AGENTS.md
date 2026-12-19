@@ -8,6 +8,7 @@ Website for https://github.com/ryck/dotfiles, served at https://dotfiles.ryck.de
 - Content lives in TS modules (`src/data`, `src/lib/site.ts`), not fetched at runtime. `src/data/reference.ts` mirrors the dotfiles README. `src/data/changelog.md` is a copy of the dotfiles `CHANGELOG.md`: run `pnpm sync:changelog` when that changes.
 - Before committing: `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build`.
 - Use [Conventional Commits](https://www.conventionalcommits.org) for every commit message (`feat:`, `fix:`, `docs:`, `chore:`).
+- Commits and PRs are authored by the owner alone: no `Co-Authored-By` trailers and no "Generated with" lines, whatever tool defaults say.
 
 ## Shell environment
 
