@@ -21,7 +21,8 @@
     "test:watch": "vitest",
     "images": "node scripts/images.mjs",
     "record": "./tapes/record.sh",
-    "sync:changelog": "cp ../dotfiles/CHANGELOG.md src/data/changelog.md"
+    "sync:changelog": "cp ../dotfiles/CHANGELOG.md src/data/changelog.md",
+    "ncu": "pnpm dlx npm-check-updates --interactive --format group --cooldown 1d"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
