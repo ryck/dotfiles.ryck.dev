@@ -24,6 +24,12 @@ const repo = (path: string) =>
 const omz = (name: string) =>
   `[\`${name}\`](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/${name})`
 
+/**
+ * The macOS version scripts/macos.sh was last tested on. Matches the script's
+ * "Last tested" line and the README's "macOS settings" section.
+ */
+export const macosTested = "macOS 27.3 (26C62), 21 December 2026"
+
 /** Projects referenced more than once. */
 const url = {
   atuin: "https://atuin.sh",
@@ -177,7 +183,7 @@ export const reference: Section[] = [
           },
           {
             term: "bootstrap",
-            description: `Run the machine bootstrap ([\`scripts/bootstrap.sh\`](${repo("scripts/bootstrap.sh")})).`,
+            description: `Run the machine bootstrap ([\`scripts/bootstrap.sh\`](${repo("scripts/bootstrap.sh")})). It asks before applying the optional macOS settings in [\`scripts/macos.sh\`](${repo("scripts/macos.sh")}).`,
           },
           { term: "dotfiles", description: "Jump into the dotfiles folder." },
           { term: "myip", description: "My local IP address." },
@@ -477,6 +483,117 @@ export const reference: Section[] = [
             term: "tinted-shell",
             href: "https://github.com/tinted-theming/tinted-shell",
             description: "base16 terminal colour schemes.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "macos",
+    title: "macOS settings",
+    intro: `Optional: \`bootstrap\` asks before applying them, and [\`scripts/macos.sh\`](${repo("scripts/macos.sh")}) applies them again any time, with every line explained. No \`sudo\`, nothing deleted, nothing that weakens security. Last tested on ${macosTested}. Apple renames and drops these settings between releases.`,
+    groups: [
+      {
+        title: "Keyboard and typing",
+        entries: [
+          {
+            term: "Globe (fn) key",
+            description:
+              "Does nothing, so [tinycast](https://tinycast.dev) can use it for hold-to-talk dictation.",
+          },
+          {
+            term: "Key repeat",
+            description:
+              "The fastest the Settings slider allows. Press-and-hold stays on, so holding a letter still offers á, é, ñ.",
+          },
+          {
+            term: "Keyboard navigation",
+            description: "`Tab` moves through every control in dialogs.",
+          },
+          {
+            term: "Smart quotes, dashes and autocorrect",
+            description: "Off, so pasted code and commands stay as typed.",
+          },
+        ],
+      },
+      {
+        title: "Shortcuts",
+        entries: [
+          {
+            term: "⌘Space / ⌥⌘Space",
+            description:
+              "Spotlight’s shortcuts are off, leaving `⌘Space` to tinycast’s launcher. Spotlight’s index stays on.",
+          },
+          {
+            term: "Dictation shortcut",
+            description:
+              "Off, so only tinycast starts dictation. macOS Dictation stays enabled.",
+          },
+        ],
+      },
+      {
+        title: "Dock, Spaces and hot corners",
+        entries: [
+          {
+            term: "Dock",
+            description: "Hides itself, at icon size 35.",
+          },
+          {
+            term: "Spaces",
+            description: "Stay in a fixed order instead of rearranging.",
+          },
+          {
+            term: "Top-right corner",
+            description:
+              "Starts the screen saver, which asks for the password straight away (`sysadminctl` asks for yours the first time).",
+          },
+        ],
+      },
+      {
+        title: "Finder",
+        entries: [
+          {
+            term: "View",
+            description:
+              "List view, every file extension, path and status bars, folders first.",
+          },
+          {
+            term: "Search",
+            description: "Looks in the current folder, not the whole Mac.",
+          },
+          {
+            term: "Extensions",
+            description: "No warning when changing one.",
+          },
+          { term: "~/Library", description: "Shown." },
+          {
+            term: ".DS_Store",
+            description: "Not written to network or USB drives.",
+          },
+        ],
+      },
+      {
+        title: "Everything else",
+        entries: [
+          { term: "Trackpad", description: "Tap to click is off." },
+          {
+            term: "Dialogs",
+            description:
+              "Save and print dialogs open expanded, and new documents save to disk rather than iCloud.",
+          },
+          { term: "TextEdit", description: "Starts in plain text." },
+          {
+            term: "Screenshots",
+            description:
+              "Saved to `~/Pictures/Screenshots`, without the window shadow.",
+          },
+          {
+            term: "Time Machine",
+            description: "Stops offering every new disk for backups.",
+          },
+          {
+            term: "Photos",
+            description: "Doesn’t open when a phone is plugged in.",
           },
         ],
       },

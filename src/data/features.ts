@@ -567,6 +567,11 @@ export const features: FeatureSection[] = [
             "A [Brewfile](https://github.com/ryck/dotfiles/blob/master/Brewfile.md) is a shopping list of apps and tools. On a new Mac, `bootstrap.sh` installs everything on it, plus Node, Python, Go and pnpm.",
         },
         {
+          term: "Optional Mac settings",
+          description:
+            "`bootstrap.sh` can also set up macOS the way I like it: faster keys, no smart quotes or autocorrect, Finder showing extensions and the path bar, a hidden Dock, a top-right corner that locks the screen, and the Globe key, `⌘Space` and Dictation shortcut freed for [tinycast](https://tinycast.dev). It asks first, and [`scripts/macos.sh`](https://github.com/ryck/dotfiles/blob/master/scripts/macos.sh) explains every line and applies them again any time. The [reference](/reference#macos) lists them all.",
+        },
+        {
           term: "One command to update",
           description:
             "`update` refreshes the dotfiles, plugins, apps and languages, then shows a ✓ or ✗ for each step. It asks for your password first.",

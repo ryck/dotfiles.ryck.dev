@@ -55,8 +55,10 @@ export function InlineText({
           <a
             key={i}
             href={part.href}
-            target="_blank"
-            rel="noreferrer"
+            // Only external links open a new tab; site paths stay in this one
+            {...(part.href.startsWith("/")
+              ? {}
+              : { target: "_blank", rel: "noreferrer" })}
             className={textLink}
           >
             {content}
