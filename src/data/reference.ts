@@ -489,6 +489,67 @@ export const reference: Section[] = [
     ],
   },
   {
+    id: "mise",
+    title: "Runtimes (mise)",
+    intro: `[mise](https://mise.jdx.dev) installs and switches Node, Python, Go and pnpm, replacing nvm, fnm and pyenv. The global versions are set in [\`config/mise/config.toml\`](${repo("config/mise/config.toml")}), linked to \`~/.config/mise/config.toml\`. They’re rules, not exact versions: write \`"3.14"\` for the newest 3.14.x, or \`"3.14.2"\` to pin one.`,
+    groups: [
+      {
+        title: "Global versions",
+        entries: [
+          { term: 'node = "lts"', description: "The current Node LTS." },
+          { term: 'python = "latest"', description: "The newest release." },
+          { term: 'go = "latest"', description: "The newest release." },
+          { term: 'pnpm = "12"', description: "The newest 12.x, never 13." },
+        ],
+      },
+      {
+        title: "How it fits in",
+        entries: [
+          {
+            term: "Per project",
+            description:
+              "A project’s `mise.toml` or `.tool-versions` wins inside its folder, and so do `.nvmrc`, `.node-version` and `.python-version`.",
+          },
+          {
+            term: "Shell",
+            description: `The ${omz("mise")} plugin switches versions as you \`cd\` between projects. [\`.zprofile\`](${repo("home/.zprofile")}) puts mise’s shims on \`PATH\` for login shells that don’t load \`.zshrc\`.`,
+          },
+          {
+            term: "bootstrap",
+            description: "Runs `mise install` on a new Mac.",
+          },
+          {
+            term: "update",
+            description:
+              'Runs `mise upgrade`, which installs the newest version each rule allows. A `"12"` never jumps to 13: edit the rule for that.',
+          },
+          {
+            term: "Old versions",
+            description: "Stay until nothing uses them, then mise prunes them.",
+          },
+        ],
+      },
+      {
+        title: "Handy commands",
+        entries: [
+          {
+            term: "mise ls",
+            description:
+              "Installed and active versions, and which file set each one.",
+          },
+          {
+            term: "mise outdated",
+            description: "What `update` would upgrade.",
+          },
+          {
+            term: "mise use node@26",
+            description: "Set a version for the current project.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "macos",
     title: "macOS settings",
     intro: `Optional: \`bootstrap\` asks before applying them, and [\`scripts/macos.sh\`](${repo("scripts/macos.sh")}) applies them again any time, with every line explained. No \`sudo\`, nothing deleted, nothing that weakens security. Last tested on ${macosTested}. Apple renames and drops these settings between releases.`,
