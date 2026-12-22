@@ -491,15 +491,16 @@ export const reference: Section[] = [
   {
     id: "mise",
     title: "Runtimes (mise)",
-    intro: `[mise](https://mise.jdx.dev) installs and switches Node, Python, Go and pnpm, replacing nvm, fnm and pyenv. The global versions are set in [\`config/mise/config.toml\`](${repo("config/mise/config.toml")}), linked to \`~/.config/mise/config.toml\`. They’re rules, not exact versions: write \`"3.14"\` for the newest 3.14.x, or \`"3.14.2"\` to pin one.`,
+    intro: `[mise](https://mise.jdx.dev) installs and switches Node, Python, Go and pnpm, replacing nvm, fnm and pyenv. The global versions are set in [\`config/mise/config.toml\`](${repo("config/mise/config.toml")}), linked to \`~/.config/mise/config.toml\`. Globally, every tool follows its newest stable release. Staying on an older or pinned version is each project’s call, in its own files.`,
     groups: [
       {
         title: "Global versions",
         entries: [
-          { term: 'node = "lts"', description: "The current Node LTS." },
-          { term: 'python = "latest"', description: "The newest release." },
-          { term: 'go = "latest"', description: "The newest release." },
-          { term: 'pnpm = "12"', description: "The newest 12.x, never 13." },
+          {
+            term: 'node, python, go, pnpm = "latest"',
+            description:
+              "The newest stable release of each, skipping betas, alphas and release candidates.",
+          },
         ],
       },
       {
@@ -508,7 +509,7 @@ export const reference: Section[] = [
           {
             term: "Per project",
             description:
-              "A project’s `mise.toml` or `.tool-versions` wins inside its folder, and so do `.nvmrc`, `.node-version` and `.python-version`.",
+              'A project’s `mise.toml` or `.tool-versions` wins inside its folder, and so do `.nvmrc`, `.node-version` and `.python-version`. They take rules too: `"24"` for the newest 24.x, or `"24.11.1"` to pin one.',
           },
           {
             term: "Shell",
@@ -521,7 +522,7 @@ export const reference: Section[] = [
           {
             term: "update",
             description:
-              'Runs `mise upgrade`, which installs the newest version each rule allows. A `"12"` never jumps to 13: edit the rule for that.',
+              'Runs `mise upgrade`, which installs the newest version each rule allows. A project’s `"24"` never jumps to 26: it edits its own rule for that.',
           },
           {
             term: "Old versions",
