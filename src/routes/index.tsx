@@ -73,7 +73,8 @@ function Home() {
                 text={`On a new Mac, then run \`${bootstrapCommand}\` to install [Homebrew](https://brew.sh), the Brewfile, pnpm and the Node, Python and Go runtimes.`}
               />
             </p>
-            <Alert className="max-w-xl">
+            {/* cn merges this over the alert's own text-current icon colour */}
+            <Alert className="*:[svg]:text-primary">
               <TriangleAlertIcon />
               <AlertTitle>Read the Brewfile before you run it</AlertTitle>
               <AlertDescription>
