@@ -1,6 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
-import { ArrowRightIcon, CheckIcon, CopyIcon } from "lucide-react"
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  CopyIcon,
+  TriangleAlertIcon,
+} from "lucide-react"
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 
 import { Eyebrow } from "@/components/eyebrow"
@@ -67,6 +73,13 @@ function Home() {
                 text={`On a new Mac, then run \`${bootstrapCommand}\` to install [Homebrew](https://brew.sh), the Brewfile, pnpm and the Node, Python and Go runtimes.`}
               />
             </p>
+            <Alert className="max-w-xl">
+              <TriangleAlertIcon />
+              <AlertTitle>Read the Brewfile before you run it</AlertTitle>
+              <AlertDescription>
+                <InlineText text="`bootstrap.sh` installs everything in it, about 80 apps and tools picked for my Mac, and trusts its third-party taps. Check the [list](https://github.com/ryck/dotfiles/blob/master/Brewfile.md) and remove what you don't want first." />
+              </AlertDescription>
+            </Alert>
             <Button
               variant="outline"
               nativeButton={false}
