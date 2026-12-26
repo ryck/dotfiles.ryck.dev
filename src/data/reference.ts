@@ -620,6 +620,16 @@ export const reference: Section[] = [
               "List view, every file extension, path and status bars, folders first.",
           },
           {
+            term: "Sidebar",
+            description:
+              "Shown, with Tags collapsed. Favourites are set by hand: macOS has no command for them.",
+          },
+          {
+            term: "Desktop",
+            description:
+              "Icons for external drives and removable media, not the internal disk.",
+          },
+          {
             term: "Search",
             description: "Looks in the current folder, not the whole Mac.",
           },
