@@ -26,7 +26,7 @@ import type { TableOfContentsItem } from "@/hooks/use-table-of-contents"
 import { codeClass } from "@/lib/code"
 import { textLink } from "@/lib/link"
 import { site } from "@/lib/site"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 const TITLE = "Features — ryck’s dotfiles"
 const DESCRIPTION =

@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import type { Feature } from "@/data/features"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 /**
  * A feature's recording. It loads and plays only while on screen, as a page of

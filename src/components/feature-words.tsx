@@ -1,7 +1,7 @@
 import { InlineText } from "@/components/inline-text"
 import { commands, type Feature } from "@/data/features"
 import { textLink } from "@/lib/link"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 /** What a feature is, in plain words, and something to try. */
 export function FeatureWords({
