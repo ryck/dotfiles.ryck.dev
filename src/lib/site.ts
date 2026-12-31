@@ -10,6 +10,10 @@ export const site = {
   changelog: "https://github.com/ryck/dotfiles/blob/master/CHANGELOG.md",
 } as const
 
+/** The home page's own URL, with the slash, as browsers and the sitemap
+ * write it: the canonical URL. `site.url` is the origin, for joining. */
+export const homeUrl = `${site.url}/`
+
 /** Clone into ~/.dotfiles and link everything, as the repo README does. */
 export const installCommand =
   "git clone https://github.com/ryck/dotfiles.git ~/.dotfiles && ~/.dotfiles/install"

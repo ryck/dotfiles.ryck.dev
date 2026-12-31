@@ -14,12 +14,12 @@ import { InlineText } from "@/components/inline-text"
 import { MarkIcon } from "@/components/mark-icon"
 import { SiteShell } from "@/components/site-shell"
 import { useCopy } from "@/hooks/use-copy"
-import { bootstrapCommand, installCommand, site } from "@/lib/site"
+import { bootstrapCommand, homeUrl, installCommand } from "@/lib/site"
 
 // Canonical per page, not in __root: links don't dedupe across routes, so a
 // root canonical would also land on /reference, pointing it at the homepage.
 export const Route = createFileRoute("/")({
-  head: () => ({ links: [{ rel: "canonical", href: site.url }] }),
+  head: () => ({ links: [{ rel: "canonical", href: homeUrl }] }),
   component: Home,
 })
 
