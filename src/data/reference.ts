@@ -59,15 +59,15 @@ export const reference: Section[] = [
           },
           {
             term: "Tab",
-            description: `Completion menu you can fuzzy-search ([fzf-tab](${url.fzfTab})).`,
+            description: `Completion menu you can fuzzy-search ([fzf-tab](${url.fzfTab})); after \`cd\`, it previews each folder's contents.`,
           },
           {
             term: "Ctrl-T",
-            description: `Pick a file with [fzf](${url.fzf}) and insert its path (listed by [fd](https://github.com/sharkdp/fd): dotfiles included, \`.gitignore\`d files left out).`,
+            description: `Pick a file with [fzf](${url.fzf}), previewed with \`bat\` (\`glow\` for Markdown), and insert its path (listed by [fd](https://github.com/sharkdp/fd): dotfiles included, \`.gitignore\`d files left out).`,
           },
           {
             term: "Esc then C",
-            description: `Pick a folder with [fzf](${url.fzf}) and \`cd\` into it (\`Option-C\` if your terminal sends Option as Alt).`,
+            description: `Pick a folder with [fzf](${url.fzf}), previewed as an \`eza\` tree, and \`cd\` into it (\`Option-C\` if your terminal sends Option as Alt).`,
           },
           {
             term: "Esc Esc",
@@ -337,6 +337,12 @@ export const reference: Section[] = [
             description: "Empty the Trash on all mounted volumes.",
           },
           {
+            term: "fzf-preview <file>",
+            href: repo("bin/fzf-preview"),
+            description:
+              "Preview a file for fzf: Markdown rendered with `glow`, the rest with `bat`. Used by `Ctrl-T`.",
+          },
+          {
             term: "git-cleanup [--force]",
             href: repo("bin/git-cleanup"),
             description: "Remove old Git branches.",
@@ -483,6 +489,75 @@ export const reference: Section[] = [
             term: "tinted-shell",
             href: "https://github.com/tinted-theming/tinted-shell",
             description: "base16 terminal colour schemes.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "fzf",
+    title: "Fuzzy finding (fzf)",
+    intro: `[fzf](${url.fzf}) takes any list, lets you type a few letters to narrow it, and pastes what you pick. Files and folders come from [fd](https://github.com/sharkdp/fd), so dotfiles show up and \`.git\` and anything \`.gitignore\` excludes stay out. Set up in [\`lib/tools.zsh\`](${repo("lib/tools.zsh")}).`,
+    groups: [
+      {
+        title: "Shortcuts",
+        entries: [
+          {
+            term: "Ctrl-T",
+            description: `Pick files and paste their paths, with a preview: \`glow\` for Markdown, \`bat\` for the rest ([\`fzf-preview\`](${repo("bin/fzf-preview")})).`,
+          },
+          {
+            term: "Esc then C",
+            description:
+              "Pick a folder below this one and `cd` into it, previewed as an `eza` tree (`Option-C` if your terminal sends Option as Alt).",
+          },
+          {
+            term: "Tab",
+            description: `Fuzzy completion menu ([fzf-tab](${url.fzfTab})). After \`cd\`, it previews each folder’s contents.`,
+          },
+          {
+            term: "** then Tab",
+            description:
+              "fzf completion for what goes there: `vim src/**`, `cd ~/Projects/**`, `kill -9 **` (processes), `ssh **` (hosts), `export **` (variables).",
+          },
+          {
+            term: "Ctrl-R",
+            description:
+              "History search, but that’s [Atuin](https://atuin.sh), not fzf.",
+          },
+        ],
+      },
+      {
+        title: "Inside the picker",
+        entries: [
+          {
+            term: "↑ ↓, Ctrl-J Ctrl-K",
+            description: "Move through the list.",
+          },
+          { term: "Tab", description: "Mark several items." },
+          { term: "Enter / Esc", description: "Accept, or cancel." },
+          { term: "Ctrl-/", description: "Hide or show the preview." },
+          {
+            term: "Search syntax",
+            description:
+              "`src test` matches both words, `'exact` matches literally, `^start` and `end$` anchor, `!skip` excludes, `a | b` matches either.",
+          },
+        ],
+      },
+      {
+        title: "In your own commands",
+        entries: [
+          {
+            term: "rg -l TODO | fzf --preview 'fzf-preview {}'",
+            description: "Files with TODOs, previewed.",
+          },
+          {
+            term: "git branch | fzf | xargs git switch",
+            description: "Switch branch.",
+          },
+          {
+            term: "brew list | fzf -m | xargs brew uninstall",
+            description: "Uninstall several packages.",
           },
         ],
       },
