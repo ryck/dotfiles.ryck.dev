@@ -63,7 +63,7 @@ export const reference: Section[] = [
           },
           {
             term: "Ctrl-T",
-            description: `Pick a file with [fzf](${url.fzf}) and insert its path.`,
+            description: `Pick a file with [fzf](${url.fzf}) and insert its path (listed by [fd](https://github.com/sharkdp/fd): dotfiles included, \`.gitignore\`d files left out).`,
           },
           {
             term: "Esc then C",
